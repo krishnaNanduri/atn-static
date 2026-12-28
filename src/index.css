@@ -276,6 +276,18 @@
   }
 }
 
+/* Native <dialog> scroll containment and backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(8, 14, 13, 0.62);
+  backdrop-filter: blur(5px);
+}
+
 /* Subtle architectural grid / contour texture */
 .bg-nest-grid {
   background-image:

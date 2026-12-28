@@ -8,9 +8,12 @@ import { FieldManualSection } from './components/FieldManualSection'
 import { BlueprintBuilder } from './components/BlueprintBuilder'
 import { JoinSection } from './components/JoinSection'
 import { Footer } from './components/Footer'
+import { AuthModal } from './components/AuthModal'
+import { AuthBannerToast } from './components/AuthBannerToast'
+import { AuthProvider } from './context/AuthContext'
 import { useScrollFallbacks } from './hooks/useScrollFallbacks'
 
-export function App() {
+function AppContent() {
   useScrollFallbacks()
 
   return (
@@ -40,7 +43,18 @@ export function App() {
       </main>
 
       <Footer />
+
+      <AuthModal />
+      <AuthBannerToast />
     </div>
+  )
+}
+
+export function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   )
 }
 
