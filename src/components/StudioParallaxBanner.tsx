@@ -7,7 +7,7 @@ export function StudioParallaxBanner() {
       <div className="mx-auto max-w-7xl">
         <div className="parallax-media-wrapper reveal-scale relative overflow-hidden rounded-[2rem] border border-line min-h-[420px] sm:min-h-[480px] flex items-center justify-center">
           <img
-            src="/images/nest-studio.jpg"
+            src="./images/nest-studio.jpg"
             alt="Overhead isometric view of an interconnected hexagonal woven-timber collaborative workshop where teams gather around drafting tables and blueprints"
             className="parallax-media-layer pointer-events-none absolute inset-0 h-full w-full object-cover select-none"
             loading="lazy"

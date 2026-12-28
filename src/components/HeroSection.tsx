@@ -19,7 +19,7 @@ export function HeroSection() {
         >
           {/* Background artwork layer with native scroll-driven parallax */}
           <img
-            src="/images/nest-hero.jpg"
+            src="./images/nest-hero.jpg"
             alt="Architectural woven timber and brushed teal nest lattice rising above misty mountain contour lines at dawn"
             className="parallax-media-layer pointer-events-none absolute inset-0 h-full w-full object-cover object-[72%_center] select-none"
             fetchPriority="high"
