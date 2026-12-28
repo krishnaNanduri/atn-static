@@ -288,6 +288,39 @@ dialog::backdrop {
   backdrop-filter: blur(5px);
 }
 
+/* Theme-aware card label badges & danger text using color-scheme */
+.label-urgent {
+  border-color: rgba(190, 18, 60, 0.36);
+  background-color: rgba(190, 18, 60, 0.12);
+  color: light-dark(#9f1239, #fda4af);
+}
+.label-learning {
+  border-color: rgba(29, 78, 216, 0.36);
+  background-color: rgba(29, 78, 216, 0.12);
+  color: light-dark(#1e40af, #93c5fd);
+}
+.label-build {
+  border-color: rgba(15, 94, 86, 0.36);
+  background-color: rgba(15, 94, 86, 0.12);
+  color: light-dark(#0f5e56, #5eead4);
+}
+.label-review {
+  border-color: rgba(180, 83, 9, 0.36);
+  background-color: rgba(180, 83, 9, 0.12);
+  color: light-dark(#92400e, #fcd34d);
+}
+.label-done {
+  border-color: rgba(4, 120, 87, 0.36);
+  background-color: rgba(4, 120, 87, 0.12);
+  color: light-dark(#065f46, #6ee7b7);
+}
+.text-danger {
+  color: light-dark(#be123c, #fda4af);
+}
+.hover-text-danger:hover {
+  color: light-dark(#be123c, #fda4af);
+}
+
 /* Subtle architectural grid / contour texture */
 .bg-nest-grid {
   background-image:
