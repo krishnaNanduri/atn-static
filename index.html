@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Declare support for both light and dark color schemes before CSS loads -->
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        if (stored === 'light' || stored === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+        }
+      } catch (e) {}
+    </script>
+
+    <title>ATeamNest — Any Team Can Become the A-Team</title>
+    <meta
+      name="description"
+      content="ATeamNest is a community where people learn what matters and build together. Any team (A Team) can be the A-Team (number one team, in defense terminology) to achieve anything (building a nest)."
+    />
+    <meta name="theme-color" content="#0f5e56" />
+    <link rel="canonical" href="https://ateamnest.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="ATeamNest — Any Team Can Become the A-Team" />
+    <meta
+      property="og:description"
+      content="A collaborative learning and building community. Any team can become the A-Team to achieve anything."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ateamnest.com/" />
+    <meta property="og:image" content="https://ateamnest.com/images/nest-hero.jpg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

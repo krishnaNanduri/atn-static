@@ -1,0 +1,512 @@
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+ * Color-scheme & Theme Tokens (light-dark() with safe fallback)
+ * Follows <meta name="color-scheme"> directly so CSS works even without JS.
+ * -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light dark;
+
+  /* Raw Light Tokens */
+  --canvas-light: #f6f4ef;
+  --surface-light: #ffffff;
+  --surface-muted-light: #ebe7de;
+  --surface-glass-light: rgba(246, 244, 239, 0.84);
+  --ink-light: #131d1b;
+  --ink-muted-light: #43524f;
+  --ink-subtle-light: #596966;
+  --line-light: rgba(19, 29, 27, 0.16);
+  --line-strong-light: rgba(19, 29, 27, 0.34);
+  --brand-light: #0f5e56;
+  --brand-hover-light: #0b4a44;
+  --brand-ink-light: #f6f4ef;
+  --brand-soft-light: rgba(15, 94, 86, 0.1);
+  --amber-light: #9a4a06;
+  --amber-soft-light: rgba(180, 83, 9, 0.12);
+  --amber-border-light: rgba(154, 74, 6, 0.36);
+  --scroll-track-light: #e5e1d8;
+  --scroll-thumb-light: #6a7774;
+
+  /* Raw Dark Tokens */
+  --canvas-dark: #0a1010;
+  --surface-dark: #111a19;
+  --surface-muted-dark: #172322;
+  --surface-glass-dark: rgba(10, 16, 16, 0.82);
+  --ink-dark: #eef2ef;
+  --ink-muted-dark: #b3c2be;
+  --ink-subtle-dark: #8ca09b;
+  --line-dark: rgba(238, 242, 239, 0.15);
+  --line-strong-dark: rgba(238, 242, 239, 0.34);
+  --brand-dark: #4fd1be;
+  --brand-hover-dark: #6ee2d1;
+  --brand-ink-dark: #071917;
+  --brand-soft-dark: rgba(79, 209, 190, 0.12);
+  --amber-dark: #f5b041;
+  --amber-soft-dark: rgba(245, 176, 65, 0.14);
+  --amber-border-dark: rgba(245, 176, 65, 0.42);
+  --scroll-track-dark: #141e1d;
+  --scroll-thumb-dark: #748a85;
+
+  /* Base semantic mappings (fallback = light) */
+  --canvas: var(--canvas-light);
+  --surface: var(--surface-light);
+  --surface-muted: var(--surface-muted-light);
+  --surface-glass: var(--surface-glass-light);
+  --ink: var(--ink-light);
+  --ink-muted: var(--ink-muted-light);
+  --ink-subtle: var(--ink-subtle-light);
+  --line: var(--line-light);
+  --line-strong: var(--line-strong-light);
+  --brand: var(--brand-light);
+  --brand-hover: var(--brand-hover-light);
+  --brand-ink: var(--brand-ink-light);
+  --brand-soft: var(--brand-soft-light);
+  --amber: var(--amber-light);
+  --amber-soft: var(--amber-soft-light);
+  --amber-border: var(--amber-border-light);
+  --scroll-track: var(--scroll-track-light);
+  --scroll-thumb: var(--scroll-thumb-light);
+
+  accent-color: var(--brand);
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+/* Fallback for browsers without light-dark() when system prefers dark */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: var(--canvas-dark);
+    --surface: var(--surface-dark);
+    --surface-muted: var(--surface-muted-dark);
+    --surface-glass: var(--surface-glass-dark);
+    --ink: var(--ink-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --ink-subtle: var(--ink-subtle-dark);
+    --line: var(--line-dark);
+    --line-strong: var(--line-strong-dark);
+    --brand: var(--brand-dark);
+    --brand-hover: var(--brand-hover-dark);
+    --brand-ink: var(--brand-ink-dark);
+    --brand-soft: var(--brand-soft-dark);
+    --amber: var(--amber-dark);
+    --amber-soft: var(--amber-soft-dark);
+    --amber-border: var(--amber-border-dark);
+    --scroll-track: var(--scroll-track-dark);
+    --scroll-thumb: var(--scroll-thumb-dark);
+  }
+}
+
+/* Reflect explicit <meta name="color-scheme"> override back onto :root */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --canvas: var(--canvas-dark);
+  --surface: var(--surface-dark);
+  --surface-muted: var(--surface-muted-dark);
+  --surface-glass: var(--surface-glass-dark);
+  --ink: var(--ink-dark);
+  --ink-muted: var(--ink-muted-dark);
+  --ink-subtle: var(--ink-subtle-dark);
+  --line: var(--line-dark);
+  --line-strong: var(--line-strong-dark);
+  --brand: var(--brand-dark);
+  --brand-hover: var(--brand-hover-dark);
+  --brand-ink: var(--brand-ink-dark);
+  --brand-soft: var(--brand-soft-dark);
+  --amber: var(--amber-dark);
+  --amber-soft: var(--amber-soft-dark);
+  --amber-border: var(--amber-border-dark);
+  --scroll-track: var(--scroll-track-dark);
+  --scroll-thumb: var(--scroll-thumb-dark);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --canvas: var(--canvas-light);
+  --surface: var(--surface-light);
+  --surface-muted: var(--surface-muted-light);
+  --surface-glass: var(--surface-glass-light);
+  --ink: var(--ink-light);
+  --ink-muted: var(--ink-muted-light);
+  --ink-subtle: var(--ink-subtle-light);
+  --line: var(--line-light);
+  --line-strong: var(--line-strong-light);
+  --brand: var(--brand-light);
+  --brand-hover: var(--brand-hover-light);
+  --brand-ink: var(--brand-ink-light);
+  --brand-soft: var(--brand-soft-light);
+  --amber: var(--amber-light);
+  --amber-soft: var(--amber-soft-light);
+  --amber-border: var(--amber-border-light);
+  --scroll-track: var(--scroll-track-light);
+  --scroll-thumb: var(--scroll-thumb-light);
+}
+
+/* Native light-dark() upgrade */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --canvas: light-dark(var(--canvas-light), var(--canvas-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+    --surface-glass: light-dark(var(--surface-glass-light), var(--surface-glass-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --ink-subtle: light-dark(var(--ink-subtle-light), var(--ink-subtle-dark));
+    --line: light-dark(var(--line-light), var(--line-dark));
+    --line-strong: light-dark(var(--line-strong-light), var(--line-strong-dark));
+    --brand: light-dark(var(--brand-light), var(--brand-dark));
+    --brand-hover: light-dark(var(--brand-hover-light), var(--brand-hover-dark));
+    --brand-ink: light-dark(var(--brand-ink-light), var(--brand-ink-dark));
+    --brand-soft: light-dark(var(--brand-soft-light), var(--brand-soft-dark));
+    --amber: light-dark(var(--amber-light), var(--amber-dark));
+    --amber-soft: light-dark(var(--amber-soft-light), var(--amber-soft-dark));
+    --amber-border: light-dark(var(--amber-border-light), var(--amber-border-dark));
+    --scroll-track: light-dark(var(--scroll-track-light), var(--scroll-track-dark));
+    --scroll-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
+  }
+}
+
+/* Legacy scrollbar fallback for browsers without scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 999px;
+  }
+}
+
+/* Forced Colors / High Contrast safety */
+@media (forced-colors: active) {
+  :root {
+    --line: CanvasText;
+    --line-strong: CanvasText;
+  }
+}
+
+/* Theme toggle icon branching driven purely by CSS (works even without JS) */
+.theme-toggle .icon-sun {
+  display: none;
+}
+.theme-toggle .icon-moon {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .icon-sun {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .icon-moon {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-sun {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-moon {
+  display: none;
+}
+
+/* Register semantic tokens with Tailwind CSS v4 */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-glass: var(--surface-glass);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-amber-border: var(--amber-border);
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* --------------------------------------------------------------------------
+ * Base Layer & Typography
+ * -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--brand-soft);
+    color: var(--ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle architectural grid / contour texture */
+.bg-nest-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-nest-dots {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Hero atmospheric panel stays framed & crisp in both light and dark themes */
+.hero-stage {
+  background-color: #0b1312;
+  color: #f3f6f4;
+  border-color: var(--line);
+}
+
+.hero-scrim {
+  background:
+    linear-gradient(
+      95deg,
+      rgba(9, 17, 16, 0.94) 0%,
+      rgba(9, 17, 16, 0.82) 38%,
+      rgba(9, 17, 16, 0.34) 70%,
+      rgba(9, 17, 16, 0.2) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(9, 17, 16, 0.28) 0%,
+      transparent 40%,
+      rgba(9, 17, 16, 0.72) 100%
+    );
+}
+
+.studio-scrim {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(10, 18, 17, 0.68) 0%,
+      rgba(10, 18, 17, 0.56) 45%,
+      rgba(10, 18, 17, 0.84) 100%
+    );
+}
+
+/* --------------------------------------------------------------------------
+ * Native CSS Scroll-Driven Animations (Parallax, Progress, Reveals)
+ * Compositor-only (transform & opacity), gated on prefers-reduced-motion.
+ * JS fallback hooks handle browsers without animation-timeline support.
+ * -------------------------------------------------------------------------- */
+.scroll-progress-bar {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  z-index: 60;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--brand) 0%, var(--amber) 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes atn-grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: atn-grow-progress auto linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes atn-parallax-media {
+      from {
+        transform: translateY(-9%) scale(1.16);
+      }
+      to {
+        transform: translateY(9%) scale(1.16);
+      }
+    }
+
+    @keyframes atn-parallax-drift {
+      from {
+        transform: translateY(var(--parallax-from, 44px));
+      }
+      to {
+        transform: translateY(var(--parallax-to, -44px));
+      }
+    }
+
+    @keyframes atn-parallax-ring {
+      from {
+        transform: translateY(36px) rotate(-14deg);
+      }
+      to {
+        transform: translateY(-42px) rotate(16deg);
+      }
+    }
+
+    @keyframes atn-reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes atn-scale-frame {
+      from {
+        opacity: 0.45;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .parallax-media-wrapper {
+      view-timeline: --media-tl block;
+    }
+
+    .parallax-media-layer {
+      animation: atn-parallax-media auto linear both;
+      animation-timeline: --media-tl;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .parallax-section {
+      view-timeline: --section-tl block;
+    }
+
+    .parallax-drift {
+      animation: atn-parallax-drift auto linear both;
+      animation-timeline: --section-tl;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .parallax-ring {
+      animation: atn-parallax-ring auto linear both;
+      animation-timeline: --section-tl;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .reveal-on-scroll {
+      animation: atn-reveal-up auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 5% cover 38%;
+    }
+
+    .reveal-scale {
+      animation: atn-scale-frame auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 42%;
+    }
+
+    /* Staggered parallax columns */
+    .parallax-card-col:nth-child(1) {
+      --parallax-from: 24px;
+      --parallax-to: -18px;
+    }
+    .parallax-card-col:nth-child(2) {
+      --parallax-from: 52px;
+      --parallax-to: -34px;
+    }
+    .parallax-card-col:nth-child(3) {
+      --parallax-from: 80px;
+      --parallax-to: -50px;
+    }
+  }
+}
+
+/* Shrinking glass header transitions */
+.site-header {
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    padding 0.28s ease;
+}
+
+/* Subtle floating bob for decorative emblem only when motion allowed */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes atn-gentle-float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .hero-float {
+    animation: atn-gentle-float 7s ease-in-out infinite;
+  }
+
+  /* Smooth hero entrance */
+  @keyframes atn-hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-enter-1 {
+    animation: atn-hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  }
+  .hero-enter-2 {
+    animation: atn-hero-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  }
+  .hero-enter-3 {
+    animation: atn-hero-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+  }
+  .hero-enter-4 {
+    animation: atn-hero-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+  }
+}
