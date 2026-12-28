@@ -5,7 +5,7 @@ import { WorkspaceApp } from './components/WorkspaceApp'
 import { AuthProvider, useAuth } from './context/AuthContext'
 
 function AppContent() {
-  const { user, isEmailVerified, loading } = useAuth()
+  const { user, isEmailVerified, isDisabled, loading } = useAuth()
 
   return (
     <>
@@ -20,7 +20,7 @@ function AppContent() {
         <div className="min-h-screen bg-canvas text-ink flex items-center justify-center text-sm text-ink-muted">
           Loading ATeamNest…
         </div>
-      ) : user && isEmailVerified ? (
+      ) : user && isEmailVerified && !isDisabled ? (
         <WorkspaceApp />
       ) : (
         <AuthGate />

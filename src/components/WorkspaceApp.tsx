@@ -29,16 +29,18 @@ import {
   type BoardSection,
   type CardLabel,
 } from '../types/board'
+import { AdminUsersView } from './AdminUsersView'
 import { BoardModal } from './BoardModal'
 import { BoardSidebar } from './BoardSidebar'
 import { CardModal } from './CardModal'
-import { Navbar } from './Navbar'
+import { Navbar, type WorkspaceView } from './Navbar'
 import { SortableCard } from './SortableCard'
 import { SortableSection } from './SortableSection'
 
 export function WorkspaceApp() {
-  const { user } = useAuth()
+  const { user, isAdmin } = useAuth()
 
+  const [activeView, setActiveView] = useState<WorkspaceView>('boards')
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [boards, setBoards] = useState<Board[]>([])
   const [activeBoardId, setActiveBoardId] = useState<string | null>(null)
@@ -522,14 +524,25 @@ export function WorkspaceApp() {
   }, [sections, cards, labelFilter])
 
   const activeAccent = activeBoard ? BOARD_ACCENTS[activeBoard.accent] : BOARD_ACCENTS.teal
+  const showingAdmin = isAdmin && activeView === 'admin'
 
   return (
     <div className="min-h-screen bg-canvas text-ink flex flex-col">
       <Navbar
         sidebarOpen={sidebarOpen}
         onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
+        activeView={showingAdmin ? 'admin' : 'boards'}
+        onSelectView={(view) => {
+          if (view === 'admin' && !isAdmin) return
+          setActiveView(view)
+        }}
       />
 
+      {showingAdmin ? (
+        <main id="main-content" className="flex-1 overflow-y-auto">
+          <AdminUsersView />
+        </main>
+      ) : (
       <div className="flex-1 flex flex-col sm:flex-row min-h-0">
         <BoardSidebar
           open={sidebarOpen}
@@ -771,6 +784,7 @@ export function WorkspaceApp() {
           )}
         </main>
       </div>
+      )}
 
       <BoardModal
         open={boardModalOpen}
